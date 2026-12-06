@@ -1,0 +1,27 @@
+Lakehouse Operations Handbook (fictional — written for this demo project)
+
+Overview
+Our lakehouse stores data in Delta Lake tables organised into bronze, silver
+and gold layers. Bronze tables hold raw data exactly as it arrived from source
+systems. Silver tables are cleaned, deduplicated and conformed. Gold tables
+are business-level aggregates optimised for reporting in Power BI.
+
+Ingestion standards
+Batch ingestion runs through Azure Data Factory pipelines that land files in
+the raw zone before a Databricks job writes them to bronze Delta tables. Every
+bronze table must include the columns _ingest_time and _source_file so any row
+can be traced back to the file it came from. Streaming ingestion uses Spark
+Structured Streaming with checkpointing enabled; a stream without a checkpoint
+location will not be promoted to production.
+
+Refresh schedule
+Silver tables are refreshed every hour between 05:00 and 23:00 UTC. Gold
+tables are rebuilt after the silver refresh completes, and the finance gold
+model is frozen at 06:00 UTC on the third business day of each month for
+month-end close.
+
+Access control
+Unity Catalog governs all table permissions. Analysts receive SELECT on gold
+tables only. Silver access is restricted to data engineers and the analytics
+engineering group. Bronze access is restricted to the platform team because
+bronze may contain unmasked personal data.

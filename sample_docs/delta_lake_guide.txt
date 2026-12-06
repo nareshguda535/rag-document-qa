@@ -1,0 +1,26 @@
+Delta Lake Practical Guide (fictional — written for this demo project)
+
+What Delta Lake adds
+Delta Lake adds a transaction log on top of Parquet files, which gives tables
+ACID transactions, schema enforcement, time travel and upserts. Every write
+creates a new version of the table recorded in the _delta_log folder.
+
+MERGE and upserts
+The MERGE command inserts, updates or deletes rows in a single atomic
+operation by matching on a key. It is the recommended pattern for incremental
+loads and slowly changing dimensions. For slowly changing dimension type 2,
+MERGE matches on the business key and the current-row flag, closes out the old
+row with an end date, and inserts the new row as current.
+
+Time travel
+Any table can be queried as of an earlier version with VERSION AS OF, or as
+of a timestamp with TIMESTAMP AS OF. Time travel is commonly used to audit
+what a table looked like before a bad load and to roll back by restoring a
+previous version with RESTORE TABLE.
+
+Maintenance
+OPTIMIZE compacts small files into larger ones to speed up reads. Z-ORDER
+co-locates related data within files to improve filtering on high-cardinality
+columns. VACUUM removes files older than the retention period that are no
+longer referenced by the transaction log; the default retention is 7 days and
+lowering it below that is not recommended.

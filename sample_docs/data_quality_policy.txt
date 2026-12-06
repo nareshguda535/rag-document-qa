@@ -1,0 +1,25 @@
+Data Quality Policy (fictional — written for this demo project)
+
+Quality dimensions
+Every silver and gold table is checked on five dimensions: completeness (no
+unexpected nulls in key columns), uniqueness (primary keys are unique),
+validity (values fall inside allowed ranges or reference lists), timeliness
+(data arrived within its freshness SLA) and consistency (totals reconcile
+with the source system).
+
+Check enforcement
+Checks are defined as code next to the pipeline that owns the table. A failing
+critical check stops the pipeline and prevents the table from being published
+to the gold layer. Warning-level checks do not stop the pipeline but create an
+entry in the data quality dashboard and notify the owning team in Slack.
+
+Freshness SLAs
+Silver sales tables must be no more than 2 hours old during business hours.
+Gold finance tables must be published by 07:00 UTC each business day. A table
+that misses its SLA twice in one week triggers an incident review.
+
+Ownership
+Each table has a named owner recorded in Unity Catalog tags. The owner is
+responsible for the table's quality checks, documentation and access reviews.
+Access reviews happen quarterly, and owners must confirm that every group with
+SELECT access still needs it.

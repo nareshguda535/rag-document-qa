@@ -1,0 +1,13 @@
+# Core — enough to run the CLI demo and the FastAPI service in demo mode:
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+numpy>=1.26
+python-dotenv>=1.0
+# Live mode / production-grade retrieval (code falls back gracefully without them):
+langchain>=0.2
+langchain-core>=0.2
+langchain-openai>=0.1
+langchain-community>=0.2
+faiss-cpu>=1.8
+openai>=1.30

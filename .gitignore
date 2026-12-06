@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# MLflow (not used here, ignored for consistency)
+mlruns/
+mlflow.db
+
+*.log
+.DS_Store
